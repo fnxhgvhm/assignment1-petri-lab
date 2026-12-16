@@ -1,15 +1,26 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+    public static void main (String[] args) {
+        PetriDish dish = new PetriDish("Lab", 20);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        dish.add(new Microbe("Altynbek", "GOAT", 100, 5.0));
+        dish.add(new Microbe("Dimash", "kabanchik", 30, 10.0));
+        dish.add(new Microbe("Bexsultan", "GOAT", 80, 6.0));
+        dish.add(new Microbe("Alibi","GOAT", 90, 2.0));
+        dish.add(new Microbe("Zhanel", "GOAT", 50, 1.0));
+
+        System.out.println(new Microbe("", "error", 404, -67));
+
+        for (int day = 1; day <= 10; day++) {
+            if (day <= 3) {
+                dish.feedAll(10);
+            }
+            dish.tick();
+            dish.printReport();
         }
+
+        System.out.println("removed: " + dish.removeDead());
+        System.out.println(dish);
+        System.out.println("strongest: "+ dish.strongest());
+        System.out.println("average energy: " + dish.averageEnergy());
     }
 }

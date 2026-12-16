@@ -60,4 +60,74 @@ public class PetriDish {
         }
         return alive;
     }
+    public double averageEnergy() {
+        if (countAlive() == 0) {
+            return 0.0;
+        }
+        double sum = 0;
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                sum = sum + slots[i].getEnergy();
+            }
+        }
+        return sum / countAlive();
+    }
+
+    public Microbe strongest() {
+        Microbe best = null;
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                if (best == null || slots[i].getEnergy() > best.getEnergy()) {
+                    best = slots[i];
+                }
+            }
+        }
+        return best;
+    }
+
+    public int tick() {
+        tickNumber++;
+        int before = count;
+        for (int i = 0; i < before; i++) {
+            slots[i].live();
+        }
+        int born = 0;
+        for (int i = 0; i < before; i++) {
+            Microbe babyk = slots[i].divide();
+            if (add(babyk)) {
+                born++;
+            }
+        }
+        return born;
+    }
+    public int removeDead() {
+        int kept = 0;
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                slots[kept] = slots[i];
+                kept++;
+            }
+        }
+        for (int i = kept; i < count; i++) {
+            slots[i] = null;
+        }
+        int removed = count - kept;
+        count = kept;
+        return removed;
+    }
+
+    public void printReport() {
+        System.out.println("=== " + label + " ===");
+        System.out.println("day: " + tickNumber);
+        System.out.println("alive: " + countAlive());
+        System.out.println("count: " + count + " / " + slots.length);
+        for (int i = 0; i < count; i++) {
+            System.out.println(slots[i]);
+        }
+    }
+
+    public String toString() {
+        return label + " " + count + " / " + slots.length + " alive " + countAlive() + " average " + String.format("%.1f", averageEnergy());
+    }
+
 }
